@@ -12,7 +12,7 @@ from telegram.ext import (
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "8842354955:AAHoKt9NXY3sbkFJ9icV9ErPLhxEu8x3wl4")
 REGISTER_URL = "https://s9my.com/my-en/register?affiliate=0575000001"
 RTP_BOT_USERNAME = "@S9AsiaGameTips_Bot"
-LUCKY_GAME_URL = "https://s9gift.eicp.io/"  # Ganti bila web siap
+LUCKY_GAME_URL = "https://s9gift.eicp.io/"
 
 # ── GAME LIST ────────────────────────────────────────────────────────────────
 GAMES = [
@@ -54,7 +54,7 @@ def main_keyboard():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("📝 Daftar Sekarang", url=REGISTER_URL)],
         [InlineKeyboardButton("📊 Semak RTP Permainan", url=f"https://t.me/{RTP_BOT_USERNAME.lstrip('@')}")],
-        [InlineKeyboardButton("🥚 Lucky Game Hari Ini", callback_data="lucky_game")],
+        [InlineKeyboardButton("🥚 Lucky Game Hari Ini", url=LUCKY_GAME_URL)],
     ])
 
 # ── HANDLERS ─────────────────────────────────────────────────────────────────
@@ -89,7 +89,7 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
             parse_mode="Markdown",
             reply_markup=InlineKeyboardMarkup([
                 [InlineKeyboardButton("📝 Daftar Sekarang", url=REGISTER_URL)],
-                [InlineKeyboardButton("🥚 Lucky Game Hari Ini", callback_data="lucky_game")],
+                [InlineKeyboardButton("🥚 Lucky Game Hari Ini", url=LUCKY_GAME_URL)],
             ])
         )
 
@@ -106,10 +106,8 @@ async def lucky_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     game = get_today_game()
     await update.message.reply_text(
         f"🥚 *Lucky Game Hari Ini*\n\n"
-        f"Ketuk... ketuk... 💥\n\n"
         f"🎰 *{game['name']}*\n"
-        f"Provider: {game['provider']}\n\n"
-        f"Cuba nasib kamu sekarang! 🍀",
+        f"Provider: {game['provider']}",
         parse_mode="Markdown",
         reply_markup=InlineKeyboardMarkup([
             [InlineKeyboardButton("🎮 Main Sekarang", url=LUCKY_GAME_URL)],
@@ -124,10 +122,8 @@ async def lucky_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     game = get_today_game()
     await query.message.reply_text(
         f"🥚 *Lucky Game Hari Ini*\n\n"
-        f"Ketuk... ketuk... 💥\n\n"
         f"🎰 *{game['name']}*\n"
-        f"Provider: {game['provider']}\n\n"
-        f"Cuba nasib kamu sekarang! 🍀",
+        f"Provider: {game['provider']}",
         parse_mode="Markdown",
         reply_markup=InlineKeyboardMarkup([
             [InlineKeyboardButton("🎮 Main Sekarang", url=LUCKY_GAME_URL)],
