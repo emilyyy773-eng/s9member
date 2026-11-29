@@ -12,7 +12,7 @@ from telegram.ext import (
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "8842354955:AAHoKt9NXY3sbkFJ9icV9ErPLhxEu8x3wl4")
 REGISTER_URL = "https://s9my.com/my-en/register?affiliate=0575000001"
 RTP_BOT_USERNAME = "@S9AsiaGameTips_Bot"
-LUCKY_GAME_URL = "https://PLACEHOLDER.com/lucky-game"  # Ganti bila web siap
+LUCKY_GAME_URL = "https://s9gift.eicp.io/"  # Ganti bila web siap
 
 # ── GAME LIST ────────────────────────────────────────────────────────────────
 GAMES = [
