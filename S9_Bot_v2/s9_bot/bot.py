@@ -165,10 +165,7 @@ async def daily_lucky_broadcast(context: ContextTypes.DEFAULT_TYPE):
             f"Cuba sekarang dan share result kamu di sini 👇"
         ),
         parse_mode="Markdown",
-        reply_markup=InlineKeyboardMarkup([
-            [InlineKeyboardButton("🎮 Main Sekarang", url=LUCKY_GAME_URL)],
-            [InlineKeyboardButton("📝 Belum ada akaun? Daftar!", url=REGISTER_URL)],
-        ])
+        reply_markup=main_keyboard()
     )
 
 # ── MAIN ─────────────────────────────────────────────────────────────────────
